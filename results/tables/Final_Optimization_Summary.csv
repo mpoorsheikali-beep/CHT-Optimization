@@ -1,0 +1,11 @@
+Parameter,Value
+OpenFOAM simulations,19.0
+OpenFOAM Pareto solutions,12.0
+NSGA-II Pareto solutions,100.0
+GPR validation points,19.0
+Minimum velocity (m/s),0.05
+Maximum velocity (m/s),0.4
+Minimum temperature (K),311.444845
+Maximum temperature (K),311.468905
+Minimum pressure drop (Pa),0.0045075
+Maximum pressure drop (Pa),0.043241

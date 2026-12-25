@@ -1,0 +1,100 @@
+
+GPR OPTIMIZER DIAGNOSTICS REPORT
+================================
+
+1. DATASET AND MODEL STRUCTURE
+
+The diagnostic analysis uses 19 OpenFOAM simulation cases.
+
+Two independent single-output Gaussian Process Regression
+(GPR) models were evaluated:
+
+- Temperature objective (K)
+- Pressure drop objective (Pa)
+
+Leave-One-Out Cross-Validation (LOOCV) was used.
+
+2. VALIDATION RESULTS
+
+Temperature GPR:
+MAE  = 2.4525116396e-04 K
+RMSE = 5.3652538339e-04 K
+R2   = 0.9953947098
+
+Pressure GPR:
+MAE  = 3.5760222129e-05 Pa
+RMSE = 1.0671412294e-04 Pa
+R2   = 0.9999224131
+
+3. OPTIMIZER DIAGNOSTICS
+
+Temperature diagnostic:
+- Custom L-BFGS-B optimizer
+- maxls = 20
+- Total optimizer runs: 209
+- Successful runs (Warnflag 0): 208
+- Unsuccessful runs: 1
+- Scikit-learn warnings: 2
+
+Pressure diagnostic:
+- Custom L-BFGS-B optimizer
+- maxls = 50
+- Total optimizer runs: 209
+- Successful runs (Warnflag 0): 208
+- Unsuccessful runs: 1
+- Scikit-learn warnings: 0
+
+Each LOOCV fold includes one initial optimizer run and
+10 additional restarts, giving 11 runs per fold.
+
+4. INTERPRETATION AND LIMITATIONS
+
+The custom optimizer diagnostics are additional experiments.
+The original main GPR script used the default scikit-learn
+optimizer rather than these custom optimizer configurations.
+
+Temperature and pressure diagnostics used different maxls
+settings (20 and 50, respectively). Therefore, their optimizer
+statistics should not be interpreted as a fully controlled
+comparison.
+
+The pressure maxls=20 versus maxls=50 comparison on Fold 7
+did not change the prediction, final kernel, or number of
+unsuccessful restarts. The unsuccessful restart required
+more function evaluations with maxls=50.
+
+A zero scikit-learn warning count does not necessarily mean
+that every individual SciPy optimizer run was successful.
+
+The pressure optimizer log does not directly record Fold
+and held-out velocity. These fields were reconstructed from
+the sequential run order, assuming 11 runs per fold.
+
+The 19-case dataset is relatively small. LOOCV results
+represent internal validation and do not establish
+generalization to unseen geometries or operating regimes.
+
+These results evaluate surrogate-model predictions.
+They do not independently validate a new physical optimum
+through additional OpenFOAM simulations.
+
+5. MAIN MODEL WARNING CONTEXT
+
+The original main GPR run recorded:
+- Two temperature lower-bound noise warnings
+  in folds 8 and 9.
+- Four pressure L-BFGS abnormal termination warnings
+  in folds 9, 10, and 18.
+
+These original-run warnings are distinct from the custom
+optimizer diagnostic warning counts reported above.
+
+6. UNCERTAINTY INTERVAL NOTE
+
+The main model's return_std=True predictions include the
+WhiteKernel noise contribution. Therefore, the plotted
+uncertainty intervals should not be interpreted solely
+as latent-function uncertainty.
+
+================================
+END OF REPORT
